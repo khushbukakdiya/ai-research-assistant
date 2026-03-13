@@ -2,7 +2,7 @@ AI Research Assistant
 Overview
 AI Research Assistant is a Generative AI application that allows users to ask questions based on a collection of documents. The system retrieves relevant information from a document knowledge base and generates answers using a local Large Language Model.
 
-The application implements a Retrieval Augmented Generation (RAG) pipeline combined with an agent-based reasoning framework. The backend is built using FastAPI and the user interface is implemented with Streamlit.
+The application implements a Retrieval Augmented Generation (RAG) pipeline combined with an agent‑based reasoning framework. The backend is built using FastAPI and the user interface is implemented with Streamlit.
 
 The system runs completely locally and does not require any paid cloud services.
 
@@ -26,22 +26,26 @@ Asynchronous request handling for concurrency
 Fully local deployment
 
 System Architecture
-The system follows the architecture below:
-
-User Interface (Streamlit)
-↓
-FastAPI Backend
-↓
-Agent Framework (LangChain)
-↓
-RAG Pipeline
-↓
-Vector Database (ChromaDB)
-↓
-Embeddings Model (Sentence Transformers)
-↓
-Local LLM (Llama3 via Ollama)
-
+                User Interface
+                   (Streamlit)
+                        │
+                        ▼
+                 FastAPI Backend
+                        │
+                        ▼
+            Agent Framework (LangChain)
+                        │
+                        ▼
+                 RAG Pipeline
+                        │
+                        ▼
+             Vector Database (ChromaDB)
+                        │
+                        ▼
+     Embeddings Model (Sentence Transformers)
+                        │
+                        ▼
+           Local LLM (Llama3 via Ollama)
 Project Structure
 AI-RESEARCH-ASSISTANT
 │
@@ -64,8 +68,6 @@ AI-RESEARCH-ASSISTANT
 ├── vector_store
 │   ├── chroma.sqlite3
 │   └── vector index files
-│
-├── venv
 │
 ├── ui.py
 ├── requirements.txt
@@ -107,17 +109,21 @@ Streamlit based user interface for interacting with the AI system.
 requirements.txt
 List of Python dependencies required to run the project.
 
-README.md
-Project documentation.
-
 Technologies Used
 Python
+
 FastAPI
+
 Streamlit
+
 LangChain
+
 ChromaDB
+
 Sentence Transformers
+
 Ollama
+
 Llama3
 
 How the System Works
@@ -145,59 +151,6 @@ The AI system is exposed through a FastAPI backend.
 Endpoint:
 
 POST /ask
-The endpoint receives a question and returns the AI generated answer.
-
-7. User Interface
-The Streamlit interface allows users to interact with the system by entering a question and receiving an AI generated response.
-
-Installation
-1. Clone the Repository
-git clone <repository-url>
-cd AI-RESEARCH-ASSISTANT
-2. Create Virtual Environment
-python -m venv venv
-Activate the environment.
-
-Windows
-
-venv\Scripts\activate
-Linux / Mac
-
-source venv/bin/activate
-3. Install Dependencies
-pip install -r requirements.txt
-4. Install Ollama
-Download Ollama from:
-
-https://ollama.com
-Pull the Llama3 model:
-
-ollama pull llama3
-Data Preparation
-Place PDF documents inside the data directory.
-
-Then run the ingestion pipeline:
-
-python scripts/ingest.py
-This command will generate the vector database in the vector_store directory.
-
-Running the Application
-Start the Backend
-uvicorn app.main:app
-The API will run at:
-
-http://127.0.0.1:8000
-Start the User Interface
-Open a new terminal and run:
-
-streamlit run ui.py
-The application will open in the browser at:
-
-http://localhost:8501
-API Endpoint
-Ask Question
-POST /ask
-
 Request body:
 
 {
@@ -208,8 +161,56 @@ Response:
 {
   "answer": "Generated response from the AI system"
 }
+7. User Interface
+The Streamlit interface allows users to interact with the system by entering a question and receiving an AI generated response.
+
+Installation
+Clone the Repository
+git clone [<repository-url>](https://github.com/khushbukakdiya/ai-research-assistant.git)
+cd AI-RESEARCH-ASSISTANT
+Create Virtual Environment
+python -m venv venv
+Activate the environment.
+
+Windows
+
+venv\Scripts\activate
+Linux / Mac
+
+source venv/bin/activate
+Install Dependencies
+pip install -r requirements.txt
+Install Ollama
+Download Ollama from:
+
+https://ollama.com
+Pull the model:
+
+ollama pull llama3
+Data Preparation
+Place PDF documents inside the data directory.
+
+Run the ingestion pipeline:
+
+python scripts/ingest.py
+This will create the vector database inside the vector_store directory.
+
+Running the Application
+Start Backend
+uvicorn app.main:app
+API will run at
+
+http://127.0.0.1:8000
+Start User Interface
+Open a new terminal and run
+
+streamlit run ui.py
+Application will open at
+
+http://localhost:8501
 Concurrency Handling
-The FastAPI backend uses asynchronous execution with asyncio to prevent blocking operations during model inference. This enables the system to handle multiple requests concurrently.
+The FastAPI backend uses asynchronous execution with asyncio to prevent blocking operations during model inference. This allows the system to handle multiple requests concurrently.
 
 Conclusion
-This project demonstrates an end to end Generative AI application using Retrieval Augmented Generation, vector databases, agent frameworks, and asynchronous microservices. The system provides a scalable architecture for building document based AI assistants.
+This project demonstrates an end‑to‑end Generative AI system using Retrieval Augmented Generation, vector databases, agent frameworks, and asynchronous microservices. The architecture enables efficient document retrieval and intelligent response generation using a local large language model.
+
