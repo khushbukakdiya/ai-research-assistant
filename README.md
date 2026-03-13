@@ -22,58 +22,62 @@ The system runs completely locally and does not require any paid cloud services.
 - Fully local deployment
 
 ---
-
 ## System Architecture
-Streamlit UI
-│
-▼
-FastAPI Backend
-│
-▼
-LangChain Agent
-│
-▼
-RAG Pipeline
-│
-▼
-ChromaDB Vector Database
-│
-▼
-Sentence Transformer Embeddings
-│
-▼
-Llama3 Local Model (Ollama)
 
-
+```text
+                User Interface
+                   (Streamlit)
+                        │
+                        ▼
+                 FastAPI Backend
+                        │
+                        ▼
+            Agent Framework (LangChain)
+                        │
+                        ▼
+                 RAG Pipeline
+                        │
+                        ▼
+             Vector Database (ChromaDB)
+                        │
+                        ▼
+     Embeddings Model (Sentence Transformers)
+                        │
+                        ▼
+           Local LLM (Llama3 via Ollama)
+```
 ---
 
+
 ## Project Structure
+
+```text
 AI-RESEARCH-ASSISTANT
 │
 ├── app
-│ ├── agent.py
-│ ├── document_loader.py
-│ ├── embeddings.py
-│ ├── main.py
-│ ├── rag_chain.py
-│ └── vector_store.py
+│   ├── agent.py
+│   ├── document_loader.py
+│   ├── embeddings.py
+│   ├── main.py
+│   ├── rag_chain.py
+│   └── vector_store.py
 │
 ├── data
 │
 ├── scripts
-│ ├── ingest.py
-│ ├── test_agent.py
-│ ├── test_loader.py
-│ └── test_rag.py
+│   ├── ingest.py
+│   ├── test_agent.py
+│   ├── test_loader.py
+│   └── test_rag.py
 │
 ├── vector_store
-│ ├── chroma.sqlite3
-│ └── vector index files
+│   ├── chroma.sqlite3
+│   └── vector index files
 │
 ├── ui.py
 ├── requirements.txt
 └── README.md
-
+```
 
 ---
 
@@ -228,4 +232,4 @@ FastAPI uses asynchronous execution with asyncio so multiple requests can be pro
 ---
 
 ## Conclusion
-This project demonstrates a complete Generative AI pipeline using RAG, vector databases, agent fra
+This project demonstrates a complete Generative AI pipeline using RAG, vector databases, agent frameworks, and local LLM inference.
