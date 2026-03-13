@@ -1,216 +1,231 @@
-AI Research Assistant
-Overview
+# AI Research Assistant
+
+## Overview
 AI Research Assistant is a Generative AI application that allows users to ask questions based on a collection of documents. The system retrieves relevant information from a document knowledge base and generates answers using a local Large Language Model.
 
 The application implements a Retrieval Augmented Generation (RAG) pipeline combined with an agent‑based reasoning framework. The backend is built using FastAPI and the user interface is implemented with Streamlit.
 
 The system runs completely locally and does not require any paid cloud services.
 
-Key Features
-Document based question answering
+---
 
-Retrieval Augmented Generation (RAG)
+## Key Features
 
-Semantic search using vector embeddings
+- Document based question answering
+- Retrieval Augmented Generation (RAG)
+- Semantic search using vector embeddings
+- Agent based reasoning using LangChain
+- Local LLM inference using Ollama
+- FastAPI backend API
+- Streamlit user interface
+- Asynchronous request handling for concurrency
+- Fully local deployment
 
-Agent based reasoning using LangChain
+---
 
-Local LLM inference using Ollama
+## System Architecture
+Streamlit UI
+│
+▼
+FastAPI Backend
+│
+▼
+LangChain Agent
+│
+▼
+RAG Pipeline
+│
+▼
+ChromaDB Vector Database
+│
+▼
+Sentence Transformer Embeddings
+│
+▼
+Llama3 Local Model (Ollama)
 
-FastAPI backend API
 
-Streamlit user interface
+---
 
-Asynchronous request handling for concurrency
-
-Fully local deployment
-
-System Architecture
-                User Interface
-                   (Streamlit)
-                        │
-                        ▼
-                 FastAPI Backend
-                        │
-                        ▼
-            Agent Framework (LangChain)
-                        │
-                        ▼
-                 RAG Pipeline
-                        │
-                        ▼
-             Vector Database (ChromaDB)
-                        │
-                        ▼
-     Embeddings Model (Sentence Transformers)
-                        │
-                        ▼
-           Local LLM (Llama3 via Ollama)
-Project Structure
+## Project Structure
 AI-RESEARCH-ASSISTANT
 │
 ├── app
-│   ├── agent.py
-│   ├── document_loader.py
-│   ├── embeddings.py
-│   ├── main.py
-│   ├── rag_chain.py
-│   └── vector_store.py
+│ ├── agent.py
+│ ├── document_loader.py
+│ ├── embeddings.py
+│ ├── main.py
+│ ├── rag_chain.py
+│ └── vector_store.py
 │
 ├── data
 │
 ├── scripts
-│   ├── ingest.py
-│   ├── test_agent.py
-│   ├── test_loader.py
-│   └── test_rag.py
+│ ├── ingest.py
+│ ├── test_agent.py
+│ ├── test_loader.py
+│ └── test_rag.py
 │
 ├── vector_store
-│   ├── chroma.sqlite3
-│   └── vector index files
+│ ├── chroma.sqlite3
+│ └── vector index files
 │
 ├── ui.py
 ├── requirements.txt
 └── README.md
-Directory Description
-app/
-Contains the core application logic including:
 
-FastAPI backend
 
-RAG pipeline
+---
 
-embeddings generation
+## Directory Description
 
-agent framework
+### app
+Contains the main application logic including:
+- FastAPI backend
+- RAG pipeline
+- embeddings generation
+- agent framework
+- vector database interface
 
-vector database interface
+### data
+Stores the documents used as the knowledge base.
 
-data/
-Stores the documents used as the knowledge base for the system.
+### scripts
+Contains scripts used for testing and ingestion.
 
-scripts/
-Contains scripts for ingestion and testing system components.
+- ingest.py – builds the vector database
+- test_loader.py – tests document loading
+- test_rag.py – tests the RAG pipeline
+- test_agent.py – tests the agent system
 
-ingest.py builds the vector database from documents
+### vector_store
+Stores the ChromaDB vector database created during ingestion.
 
-test_loader.py tests document loading
+### ui.py
+Streamlit user interface for interacting with the system.
 
-test_rag.py tests the RAG pipeline
+---
 
-test_agent.py tests the agent functionality
+## Technologies Used
 
-vector_store/
-Contains the ChromaDB vector database and embedding index files generated during ingestion.
+- Python
+- FastAPI
+- Streamlit
+- LangChain
+- ChromaDB
+- Sentence Transformers
+- Ollama
+- Llama3
 
-ui.py
-Streamlit based user interface for interacting with the AI system.
+---
 
-requirements.txt
-List of Python dependencies required to run the project.
+## How the System Works
 
-Technologies Used
-Python
+### 1. Document Processing
+PDF files are loaded from the data directory. The text is extracted and split into smaller chunks.
 
-FastAPI
-
-Streamlit
-
-LangChain
-
-ChromaDB
-
-Sentence Transformers
-
-Ollama
-
-Llama3
-
-How the System Works
-1. Document Processing
-Documents are loaded from the data directory. The system extracts text from PDF files and splits the text into smaller chunks to enable efficient semantic search.
-
-2. Embeddings Generation
-Each text chunk is converted into a vector embedding using the model:
+### 2. Embeddings Generation
+Each text chunk is converted into vector embeddings using:
 
 sentence-transformers/all-MiniLM-L6-v2
-These embeddings represent the semantic meaning of the text.
 
-3. Vector Database
-The embeddings are stored in a ChromaDB vector database. When a user asks a question, the system performs similarity search to retrieve the most relevant document chunks.
+### 3. Vector Database
+Embeddings are stored inside ChromaDB to allow similarity search.
 
-4. Retrieval Augmented Generation (RAG)
-The retrieved document chunks are provided to the language model as context. The language model then generates an answer based on both the user query and the retrieved information.
+### 4. Retrieval Augmented Generation
+Relevant document chunks are retrieved and passed to the language model as context.
 
-5. Agent Framework
-A LangChain agent is used to decide how to answer the question. The agent can call tools such as document search before generating the final response.
+### 5. Agent Framework
+LangChain agent decides how to answer the query and can call document search tools.
 
-6. Backend API
-The AI system is exposed through a FastAPI backend.
+### 6. Backend API
+The FastAPI server exposes an endpoint for question answering.
 
 Endpoint:
 
 POST /ask
-Request body:
+
+Example request:
 
 {
-  "question": "What is Generative AI?"
+ "question": "What is Generative AI?"
 }
-Response:
 
-{
-  "answer": "Generated response from the AI system"
-}
-7. User Interface
-The Streamlit interface allows users to interact with the system by entering a question and receiving an AI generated response.
+---
 
-Installation
-Clone the Repository
-git clone [<repository-url>](https://github.com/khushbukakdiya/ai-research-assistant.git)
+## Installation
+
+### Clone Repository
+git clone <repository-url>
 cd AI-RESEARCH-ASSISTANT
-Create Virtual Environment
+
+
+### Create Virtual Environment
 python -m venv venv
-Activate the environment.
+
+
+Activate environment
 
 Windows
-
 venv\Scripts\activate
-Linux / Mac
 
+
+Linux / Mac
 source venv/bin/activate
-Install Dependencies
+
+
+### Install Dependencies
 pip install -r requirements.txt
-Install Ollama
-Download Ollama from:
+
+
+---
+
+## Install Ollama
+
+Download Ollama
 
 https://ollama.com
-Pull the model:
 
+Pull model
 ollama pull llama3
-Data Preparation
-Place PDF documents inside the data directory.
 
-Run the ingestion pipeline:
 
+---
+
+## Data Preparation
+
+Place PDF documents inside the `data` directory.
+
+Run ingestion:
 python scripts/ingest.py
-This will create the vector database inside the vector_store directory.
 
-Running the Application
-Start Backend
+
+---
+
+## Running the Application
+
+Start backend
 uvicorn app.main:app
-API will run at
 
+
+Open API
 http://127.0.0.1:8000
-Start User Interface
-Open a new terminal and run
 
+
+Start UI
 streamlit run ui.py
-Application will open at
 
+
+Open browser
 http://localhost:8501
-Concurrency Handling
-The FastAPI backend uses asynchronous execution with asyncio to prevent blocking operations during model inference. This allows the system to handle multiple requests concurrently.
 
-Conclusion
-This project demonstrates an end‑to‑end Generative AI system using Retrieval Augmented Generation, vector databases, agent frameworks, and asynchronous microservices. The architecture enables efficient document retrieval and intelligent response generation using a local large language model.
 
+---
+
+## Concurrency Handling
+FastAPI uses asynchronous execution with asyncio so multiple requests can be processed without blocking.
+
+---
+
+## Conclusion
+This project demonstrates a complete Generative AI pipeline using RAG, vector databases, agent fra
